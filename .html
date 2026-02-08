@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffb3b3, #ffe6e6);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 7s linear infinite;
+    opacity: 0.6;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    30% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* Card */
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 25px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 35px rgba(0,0,0,0.25);
+    z-index: 2;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    color: #b30000;
+    margin-bottom: 5px;
+}
+
+h2 {
+    color: #ff3333;
+}
+
+p {
+    color: #555;
+    font-size: 15px;
+}
+
+/* Photos */
+.photos {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.photos img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 4px solid #ff4d4d;
+}
+
+/* Event details */
+.details {
+    background: #fff0f0;
+    border-radius: 15px;
+    padding: 15px;
+    margin-top: 15px;
+    color: #b30000;
+    font-weight: bold;
+}
+
+/* Message */
+#message {
+    margin-top: 15px;
+    min-height: 24px;
+    font-weight: bold;
+    color: #b30000;
+}
+
+/* Buttons */
+.buttons {
+    margin-top: 25px;
+    position: relative;
+    height: 70px;
+}
+
+button {
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#yesBtn {
+    background-color: #ff4d4d;
+    color: white;
+}
+
+#yesBtn:hover {
+    background-color: #b30000;
+}
+
+#noBtn {
+    background-color: #ccc;
+    color: #333;
+    position: absolute;
+    left: 180px;
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: red;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .photos img {
+        width: 95px;
+        height: 95px;
+    }
+
+    #noBtn {
+        left: 130px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Music -->
+<audio autoplay loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Floating hearts -->
+<script>
+for (let i = 0; i < 18; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (5 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+}
+</script>
+
+<!-- Card -->
+<div class="card">
+    <h1>You’re Invited 💌</h1>
+    <h2>Be My Valentine?</h2>
+
+    <p>
+        I was wondering if you’d like to spend
+        Valentine’s Day with me ❤️
+    </p>
+
+    <div class="photos">
+        <img src="img/photo1.jpg" alt="Photo 1">
+        <img src="img/photo2.jpg" alt="Photo 2">
+    </div>
+
+    <!-- EDIT DETAILS HERE -->
+    <div class="details">
+        📅 February 14, 2026 <br>
+        ⏰ 6:00 PM <br>
+        📍 Tablo Kitchen x Cafe South | Las Piñas
+    </div>
+
+    <div id="message"></div>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="yesClick()">Yes 💕</button>
+        <button id="noBtn" onmouseover="moveNo()">No</button>
+    </div>
+</div>
+
+<script>
+function yesClick() {
+    document.getElementById("message").innerHTML =
+        "Yay! 💖 BAKBAKAN NAAAA!!";
+
+    launchConfetti();
+}
+
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    btn.style.left = Math.random() * 220 + "px";
+    btn.style.top = Math.random() * 40 + "px";
+}
+
+function launchConfetti() {
+    for (let i = 0; i < 60; i++) {
+        const confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.backgroundColor =
+            ["#ff4d4d", "#ff9999", "#b30000"][Math.floor(Math.random() * 3)];
+        confetti.style.animationDuration = (2 + Math.random() * 2) + "s";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 3000);
+    }
+}
+</script>
+
+</body>
+</html>
